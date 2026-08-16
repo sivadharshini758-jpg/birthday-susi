@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    >
+
+    <meta
+        name="theme-color"
+        content="#f8f3ed"
+    >
+
+    <title>Happy Birthday Susi ❤️</title>
+
+
+    <!-- Google Font -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <!-- CSS -->
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+
+<body>
+
+
+    <!-- ==================================================
+         INTRO SCREEN
+    =================================================== -->
+
+    <section
+        id="intro"
+        class="screen"
+    >
+
+
+        <!-- HEART -->
+
+        <div
+            class="intro-heart-area"
+        >
+
+            <p class="small-text">
+                a little something, for you
+            </p>
+
+
+            <div
+                class="big-heart"
+            >
+
+                <div
+                    class="heart-shine"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- ==================================================
+             BOW + ARROW
+        =================================================== -->
+
+        <div
+            id="bowArea"
+        >
+
+            <svg
+                id="bow"
+                viewBox="0 0 250 200"
+                preserveAspectRatio="xMidYMid meet"
+            >
+
+
+                <!-- Bow -->
+
+                <path
+                    d="M70 40 Q20 100 70 160"
+                    fill="none"
+                    stroke="#4d2d28"
+                    stroke-width="5"
+                    stroke-linecap="round"
+                />
+
+
+                <!-- Bow string -->
+
+                <path
+                    id="bowString"
+                    d="M70 40 L70 100 L70 160"
+                    fill="none"
+                    stroke="#6d4942"
+                    stroke-width="2"
+                />
+
+
+                <!-- Arrow -->
+
+                <g
+                    id="arrow"
+                >
+
+                    <!-- Arrow shaft -->
+
+                    <line
+                        x1="70"
+                        y1="100"
+                        x2="185"
+                        y2="100"
+                        stroke="#3c2723"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                    />
+
+
+                    <!-- Arrow head -->
+
+                    <polygon
+                        points="185,100 172,94 172,106"
+                        fill="#3c2723"
+                    />
+
+
+                    <!-- Arrow feathers -->
+
+                    <path
+                        d="
+                            M85 100
+                            Q75 87 64 92
+                            Q76 100 64 108
+                            Q76 113 85 100
+                        "
+                        fill="#d45a75"
+                    />
+
+                </g>
+
+            </svg>
+
+        </div>
+
+
+        <!-- Instruction -->
+
+        <p
+            class="instruction"
+        >
+            PULL &amp; RELEASE
+        </p>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         BIRTHDAY SCREEN
+    =================================================== -->
+
+    <section
+        id="birthdayScene"
+        class="screen birthday-screen"
+    >
+
+
+        <!-- Butterflies will be created by JavaScript -->
+
+        <div
+            id="butterflyContainer"
+        ></div>
+
+
+        <div
+            class="birthday-message"
+        >
+
+            <h1>
+                Happy Birthday Susi 🫶❤️
+            </h1>
+
+            <p>
+                Love u so much ❤️
+            </p>
+
+
+            <!-- Memories button -->
+
+            <button
+                id="memoriesButton"
+                type="button"
+            >
+
+                <span>
+                    Our Memories 💗
+                </span>
+
+                <small>
+                    Please touch this, Susi
+                </small>
+
+            </button>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         MEMORIES SCREEN
+    =================================================== -->
+
+    <section
+        id="memoriesScene"
+        class="screen memories-screen"
+    >
+
+
+        <!-- Background butterflies -->
+
+        <div
+            id="memoryButterflies"
+        ></div>
+
+
+        <div
+            class="memories-content"
+        >
+
+
+            <p class="memories-small">
+                every picture holds a little piece of us
+            </p>
+
+
+            <h2>
+                Our Memories ❤️
+            </h2>
+
+
+            <!-- Photo gallery -->
+
+            <div
+                id="memoryGallery"
+                class="memory-gallery"
+            >
+
+                <div class="memory-card">
+                    <img
+                        src="assets/memory1.jpg"
+                        alt="Our memory 1"
+                    >
+                </div>
+
+
+                <div class="memory-card">
+                    <img
+                        src="assets/memory2.jpg"
+                        alt="Our memory 2"
+                    >
+                </div>
+
+
+                <div class="memory-card">
+                    <img
+                        src="assets/memory3.jpg"
+                        alt="Our memory 3"
+                    >
+                </div>
+
+
+                <div class="memory-card">
+                    <img
+                        src="assets/memory4.jpg"
+                        alt="Our memory 4"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- Music -->
+
+            <button
+                id="musicButton"
+                type="button"
+            >
+                🎵 Play Our Song
+            </button>
+
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ==================================================
+         AUDIO
+    =================================================== -->
+
+    <audio
+        id="bgMusic"
+        src="assets/our-song.mp3"
+        loop
+        preload="auto"
+    ></audio>
+
+
+
+    <!-- JavaScript -->
+
+    <script
+        src="script.js"
+    ></script>
+
+
+</body>
+
+</html>

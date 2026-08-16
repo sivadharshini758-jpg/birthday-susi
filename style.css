@@ -1,0 +1,1449 @@
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    background: #f8f3ed;
+    color: #5a3037;
+
+    -webkit-tap-highlight-color: transparent;
+
+    touch-action: manipulation;
+}
+
+
+/* =====================================================
+   COMMON SCREEN
+===================================================== */
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100dvh;
+
+    overflow: hidden;
+}
+
+
+/* =====================================================
+   INTRO SCREEN
+===================================================== */
+
+#intro {
+    background:
+
+        radial-gradient(
+            circle at 68% 32%,
+            rgba(244, 138, 168, 0.22),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 20% 80%,
+            rgba(244, 174, 150, 0.12),
+            transparent 30%
+        ),
+
+        #f8f3ed;
+}
+
+
+/* =====================================================
+   HEART AREA
+===================================================== */
+
+.intro-heart-area {
+    position: absolute;
+
+    left: 68%;
+    top: 27%;
+
+    transform:
+        translate(-50%, -50%);
+
+    width: 260px;
+
+    text-align: center;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   INTRO TEXT
+===================================================== */
+
+.small-text {
+    margin-bottom: 40px;
+
+    font-size:
+        clamp(17px, 1.7vw, 25px);
+
+    letter-spacing: 1px;
+
+    white-space: nowrap;
+
+    color: #5a3037;
+}
+
+
+/* =====================================================
+   HEART
+===================================================== */
+
+.big-heart {
+    position: relative;
+
+    width: 90px;
+    height: 90px;
+
+    margin: auto;
+
+    background:
+        radial-gradient(
+            circle at 30% 25%,
+            #ffc0ce 0%,
+            #fa7198 25%,
+            #dc2765 60%,
+            #a70e46 100%
+        );
+
+    transform:
+        rotate(-45deg);
+
+    border-radius:
+        10px 0 10px 0;
+
+    box-shadow:
+        0 0 25px
+        rgba(235, 42, 105, 0.40),
+
+        0 0 60px
+        rgba(235, 42, 105, 0.18);
+
+    animation:
+        heartbeat 2s ease-in-out infinite;
+
+    z-index: 20;
+}
+
+
+/* =====================================================
+   HEART CIRCLES
+===================================================== */
+
+.big-heart::before,
+.big-heart::after {
+    content: "";
+
+    position: absolute;
+
+    width: 90px;
+    height: 90px;
+
+    background: inherit;
+
+    border-radius: 50%;
+}
+
+.big-heart::before {
+    top: -45px;
+    left: 0;
+}
+
+.big-heart::after {
+    top: 0;
+    left: 45px;
+}
+
+
+/* =====================================================
+   HEART SHINE
+===================================================== */
+
+.heart-shine {
+    position: absolute;
+
+    width: 17px;
+    height: 17px;
+
+    left: 18px;
+    top: 17px;
+
+    border-radius: 50%;
+
+    background:
+        rgba(255, 255, 255, 0.8);
+
+    z-index: 30;
+}
+
+
+/* =====================================================
+   HEARTBEAT
+===================================================== */
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform:
+            rotate(-45deg)
+            scale(1);
+    }
+
+    50% {
+        transform:
+            rotate(-45deg)
+            scale(1.06);
+    }
+}
+
+
+/* =====================================================
+   BOW AREA
+===================================================== */
+
+#bowArea {
+    position: absolute;
+
+    left: 17%;
+    top: 47%;
+
+    width: 230px;
+    height: 185px;
+
+    cursor: grab;
+
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+
+    z-index: 40;
+
+    overflow: visible;
+}
+
+#bowArea:active {
+    cursor: grabbing;
+}
+
+
+/* =====================================================
+   SVG BOW
+===================================================== */
+
+#bow {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    overflow: visible;
+}
+
+
+/* =====================================================
+   ARROW
+===================================================== */
+
+#arrow {
+    transform-box:
+        fill-box;
+
+    transform-origin:
+        center;
+
+    will-change:
+        transform,
+        opacity;
+}
+
+
+/* =====================================================
+   INSTRUCTION
+===================================================== */
+
+.instruction {
+    position: absolute;
+
+    left: 59%;
+    top: 70%;
+
+    font-size:
+        clamp(11px, 1.2vw, 17px);
+
+    letter-spacing: 3px;
+
+    color: #65484a;
+
+    transition:
+        opacity 0.3s ease;
+
+    z-index: 50;
+}
+
+
+/* =====================================================
+   BIRTHDAY SCREEN
+===================================================== */
+
+.birthday-screen {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: white;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(255, 125, 160, 0.30),
+            transparent 45%
+        ),
+
+        linear-gradient(
+            135deg,
+            #d62963,
+            #c41f58,
+            #e94d7c
+        );
+
+    opacity: 0;
+
+    z-index: 100;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1s ease;
+}
+
+.birthday-screen.show {
+    opacity: 1;
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   BIRTHDAY MESSAGE
+===================================================== */
+
+.birthday-message {
+    position: relative;
+
+    z-index: 200;
+
+    width: 95%;
+    max-width: 1100px;
+
+    padding: 20px;
+
+    text-align: center;
+}
+
+
+/* =====================================================
+   HAPPY BIRTHDAY SUSI
+===================================================== */
+
+.birthday-message h1 {
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-weight: 500;
+
+    font-size:
+        clamp(40px, 7vw, 100px);
+
+    line-height: 1.05;
+
+    letter-spacing: 0;
+
+    color: #ffffff;
+
+    opacity: 0;
+
+    animation:
+        birthdayAppear
+        1.2s
+        0.3s
+        forwards;
+}
+
+
+/* =====================================================
+   LOVE MESSAGE
+===================================================== */
+
+.birthday-message p {
+    margin-top: 20px;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(24px, 3.5vw, 48px);
+
+    font-weight: 400;
+
+    color: #ffffff;
+
+    opacity: 0;
+
+    animation:
+        birthdayAppear
+        1.2s
+        1s
+        forwards;
+}
+
+
+/* =====================================================
+   MEMORIES BUTTON
+===================================================== */
+
+#memoriesButton {
+    margin-top: 45px;
+
+    min-width: 250px;
+
+    padding: 17px 30px;
+
+    border: 1px solid
+        rgba(255, 255, 255, 0.6);
+
+    border-radius: 50px;
+
+    background:
+        rgba(255, 255, 255, 0.14);
+
+    color: white;
+
+    backdrop-filter:
+        blur(12px);
+
+    -webkit-backdrop-filter:
+        blur(12px);
+
+    cursor: pointer;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        box-shadow 0.3s ease;
+
+    opacity: 0;
+
+    animation:
+        birthdayAppear
+        1.2s
+        1.8s
+        forwards;
+}
+
+#memoriesButton:hover {
+    transform:
+        translateY(-4px)
+        scale(1.03);
+
+    background:
+        rgba(255, 255, 255, 0.22);
+
+    box-shadow:
+        0 10px 35px
+        rgba(80, 0, 30, 0.20);
+}
+
+#memoriesButton:active {
+    transform:
+        scale(0.96);
+}
+
+#memoriesButton span {
+    display: block;
+
+    font-size: 23px;
+
+    font-weight: 500;
+}
+
+#memoriesButton small {
+    display: block;
+
+    margin-top: 5px;
+
+    font-size: 14px;
+
+    opacity: 0.85;
+}
+
+
+/* =====================================================
+   BIRTHDAY BUTTERFLY CONTAINER
+===================================================== */
+
+#butterflyContainer {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+
+/* =====================================================
+   BUTTERFLY
+===================================================== */
+
+.butterfly {
+    position: absolute;
+
+    left: -60px;
+
+    width: 18px;
+    height: 14px;
+
+    opacity: 0.72;
+
+    pointer-events: none;
+
+    filter:
+        drop-shadow(
+            0 2px 5px
+            rgba(80, 0, 30, 0.15)
+        );
+
+    animation:
+        butterflyFly
+        var(--duration)
+        linear
+        infinite;
+}
+
+
+/* Butterfly wings */
+
+.butterfly::before,
+.butterfly::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    width: 10px;
+    height: 13px;
+
+    background:
+        radial-gradient(
+            circle at 40% 40%,
+            #ffffff,
+            #ffd2df 55%,
+            #ed6d98
+        );
+
+    border-radius:
+        70% 20% 70% 20%;
+}
+
+.butterfly::before {
+    left: 0;
+
+    transform:
+        rotate(25deg);
+
+    transform-origin:
+        right bottom;
+
+    animation:
+        wingLeft
+        0.25s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+.butterfly::after {
+    right: 0;
+
+    transform:
+        rotate(-25deg);
+
+    transform-origin:
+        left bottom;
+
+    animation:
+        wingRight
+        0.25s
+        ease-in-out
+        infinite
+        alternate;
+}
+
+
+/* =====================================================
+   BUTTERFLY WING ANIMATION
+===================================================== */
+
+@keyframes wingLeft {
+
+    from {
+        transform:
+            rotate(25deg)
+            scaleY(1);
+    }
+
+    to {
+        transform:
+            rotate(5deg)
+            scaleY(0.65);
+    }
+}
+
+@keyframes wingRight {
+
+    from {
+        transform:
+            rotate(-25deg)
+            scaleY(1);
+    }
+
+    to {
+        transform:
+            rotate(-5deg)
+            scaleY(0.65);
+    }
+}
+
+
+/* =====================================================
+   BUTTERFLY FLIGHT
+===================================================== */
+
+@keyframes butterflyFly {
+
+    0% {
+        left: -60px;
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    20% {
+        transform:
+            translateY(-35px)
+            rotate(7deg);
+    }
+
+    40% {
+        transform:
+            translateY(25px)
+            rotate(-5deg);
+    }
+
+    60% {
+        transform:
+            translateY(-45px)
+            rotate(7deg);
+    }
+
+    80% {
+        transform:
+            translateY(20px)
+            rotate(-5deg);
+    }
+
+    100% {
+        left: 110vw;
+
+        transform:
+            translateY(-15px)
+            rotate(4deg);
+    }
+}
+
+
+/* =====================================================
+   MEMORIES SCREEN
+===================================================== */
+
+.memories-screen {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+
+        radial-gradient(
+            circle at 20% 20%,
+            rgba(255, 190, 210, 0.45),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 80% 70%,
+            rgba(255, 220, 180, 0.35),
+            transparent 30%
+        ),
+
+        #fff7f9;
+
+    color: #5a3037;
+
+    opacity: 0;
+
+    transform:
+        scale(1.02);
+
+    z-index: 300;
+
+    pointer-events: none;
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+.memories-screen.show {
+    opacity: 1;
+
+    transform:
+        scale(1);
+
+    pointer-events: auto;
+}
+
+
+/* =====================================================
+   MEMORIES BACKGROUND BUTTERFLIES
+===================================================== */
+
+#memoryButterflies {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* =====================================================
+   FLOWER DECORATIONS
+===================================================== */
+
+.memories-screen::before {
+    content: "🌷";
+
+    position: absolute;
+
+    left: 5%;
+    bottom: 7%;
+
+    font-size:
+        clamp(28px, 4vw, 55px);
+
+    opacity: 0.55;
+
+    animation:
+        flowerFloat
+        4s
+        ease-in-out
+        infinite;
+
+    z-index: 2;
+}
+
+.memories-screen::after {
+    content: "🌷";
+
+    position: absolute;
+
+    right: 5%;
+    top: 9%;
+
+    font-size:
+        clamp(25px, 3.5vw, 50px);
+
+    opacity: 0.50;
+
+    animation:
+        flowerFloat
+        5s
+        ease-in-out
+        infinite
+        reverse;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   FLOWER FLOAT
+===================================================== */
+
+@keyframes flowerFloat {
+
+    0%,
+    100% {
+        transform:
+            translateY(0)
+            rotate(-5deg);
+    }
+
+    50% {
+        transform:
+            translateY(-12px)
+            rotate(5deg);
+    }
+}
+
+
+/* =====================================================
+   MEMORIES CONTENT
+===================================================== */
+
+.memories-content {
+    position: relative;
+
+    z-index: 10;
+
+    width: 94%;
+    max-width: 1050px;
+
+    height: 100dvh;
+
+    overflow-y: auto;
+
+    padding:
+        45px 20px 35px;
+
+    scrollbar-width: none;
+}
+
+.memories-content::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* =====================================================
+   MEMORIES SMALL TEXT
+===================================================== */
+
+.memories-small {
+    font-size:
+        clamp(16px, 2vw, 23px);
+
+    margin-bottom: 5px;
+
+    color: #8b5964;
+
+    letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   MEMORIES TITLE
+===================================================== */
+
+.memories-content h2 {
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size:
+        clamp(42px, 6vw, 78px);
+
+    font-weight: 500;
+
+    line-height: 1;
+
+    margin-bottom: 30px;
+
+    color: #6d3044;
+}
+
+
+/* =====================================================
+   PHOTO GALLERY
+===================================================== */
+
+.memory-gallery {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 22px;
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin:
+        0 auto 30px;
+}
+
+
+/* =====================================================
+   PHOTO CARD
+===================================================== */
+
+.memory-card {
+    position: relative;
+
+    width: 100%;
+
+    /*
+        4:3 card works nicely for
+        both portrait and landscape.
+    */
+
+    aspect-ratio: 4 / 3;
+
+    padding: 9px;
+
+    background: #ffffff;
+
+    border-radius: 18px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(100, 35, 60, 0.12),
+
+        0 2px 5px
+        rgba(100, 35, 60, 0.08);
+
+    overflow: hidden;
+
+    opacity: 0;
+
+    transform:
+        translateY(30px)
+        scale(0.96);
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+
+/* =====================================================
+   PHOTO
+===================================================== */
+
+.memory-card img {
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    /*
+        IMPORTANT:
+
+        contain = entire photo remains visible.
+        Nothing gets cropped.
+    */
+
+    object-fit: contain;
+
+    object-position: center;
+
+    background:
+        #f8eef1;
+
+    border-radius: 11px;
+}
+
+
+/* =====================================================
+   PHOTO CARD HOVER
+===================================================== */
+
+.memory-card:hover {
+    transform:
+        translateY(-6px)
+        scale(1.015);
+
+    box-shadow:
+        0 15px 35px
+        rgba(100, 35, 60, 0.18);
+}
+
+
+/* =====================================================
+   MEMORY APPEAR ANIMATION
+===================================================== */
+
+.memories-screen.show
+.memory-card {
+    animation:
+        memoryAppear
+        0.8s
+        var(--delay)
+        cubic-bezier(.2, .8, .2, 1)
+        forwards;
+}
+
+@keyframes memoryAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+
+/* =====================================================
+   MUSIC BUTTON
+===================================================== */
+
+#musicButton {
+    border: none;
+
+    border-radius: 50px;
+
+    padding:
+        13px 26px;
+
+    background:
+        #d62963;
+
+    color: white;
+
+    font-family:
+        "Cormorant Garamond",
+        Georgia,
+        serif;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 25px
+        rgba(214, 41, 99, 0.22);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+#musicButton:hover {
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 12px 30px
+        rgba(214, 41, 99, 0.30);
+}
+
+#musicButton:active {
+    transform:
+        scale(0.96);
+}
+
+
+/* =====================================================
+   BIRTHDAY TEXT ANIMATION
+===================================================== */
+
+@keyframes birthdayAppear {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.94);
+
+        filter:
+            blur(8px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:
+            blur(0);
+    }
+}
+
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .intro-heart-area {
+        left: 70%;
+        top: 27%;
+    }
+
+    #bowArea {
+        left: 10%;
+        top: 48%;
+    }
+
+    .instruction {
+        left: 55%;
+        top: 70%;
+    }
+
+    .birthday-message {
+        width: 94%;
+    }
+
+    .birthday-message h1 {
+        font-size:
+            clamp(42px, 9vw, 90px);
+    }
+
+    .birthday-message p {
+        font-size:
+            clamp(24px, 4vw, 42px);
+    }
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    /* -------------------------------------
+       HEART
+    ------------------------------------- */
+
+    .intro-heart-area {
+        left: 67%;
+        top: 24%;
+
+        width: 200px;
+    }
+
+    .small-text {
+        font-size: 16px;
+
+        margin-bottom: 32px;
+    }
+
+    .big-heart {
+        width: 72px;
+        height: 72px;
+    }
+
+    .big-heart::before,
+    .big-heart::after {
+        width: 72px;
+        height: 72px;
+    }
+
+    .big-heart::before {
+        top: -36px;
+    }
+
+    .big-heart::after {
+        left: 36px;
+    }
+
+    .heart-shine {
+        width: 13px;
+        height: 13px;
+
+        left: 14px;
+        top: 14px;
+    }
+
+
+    /* -------------------------------------
+       BOW
+    ------------------------------------- */
+
+    #bowArea {
+        left: 4%;
+        top: 47%;
+
+        width: 200px;
+        height: 160px;
+    }
+
+
+    /* -------------------------------------
+       INSTRUCTION
+    ------------------------------------- */
+
+    .instruction {
+        left: auto;
+
+        right: 8%;
+        top: 70%;
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+
+    /* -------------------------------------
+       BIRTHDAY
+    ------------------------------------- */
+
+    .birthday-message {
+        width: 96%;
+
+        padding: 15px;
+    }
+
+    .birthday-message h1 {
+        font-size:
+            clamp(32px, 9vw, 65px);
+
+        line-height: 1.1;
+    }
+
+    .birthday-message p {
+        font-size:
+            clamp(22px, 6vw, 35px);
+
+        margin-top: 15px;
+    }
+
+
+    /* -------------------------------------
+       MEMORIES BUTTON
+    ------------------------------------- */
+
+    #memoriesButton {
+        min-width: 220px;
+
+        margin-top: 35px;
+
+        padding:
+            15px 22px;
+    }
+
+    #memoriesButton span {
+        font-size: 20px;
+    }
+
+    #memoriesButton small {
+        font-size: 13px;
+    }
+
+
+    /* -------------------------------------
+       MEMORIES CONTENT
+    ------------------------------------- */
+
+    .memories-content {
+        width: 96%;
+
+        padding:
+            35px 10px 30px;
+    }
+
+    .memories-small {
+        font-size: 16px;
+    }
+
+    .memories-content h2 {
+        font-size:
+            clamp(38px, 11vw, 60px);
+
+        margin-bottom: 24px;
+    }
+
+
+    /* -------------------------------------
+       MOBILE PHOTO GALLERY
+    ------------------------------------- */
+
+    .memory-gallery {
+        grid-template-columns: 1fr;
+
+        gap: 18px;
+
+        max-width: 430px;
+    }
+
+
+    /* -------------------------------------
+       MOBILE PHOTO CARD
+    ------------------------------------- */
+
+    .memory-card {
+        aspect-ratio: 4 / 3;
+
+        padding: 8px;
+
+        border-radius: 16px;
+    }
+
+
+    .memory-card img {
+        /*
+            Entire photo remains visible.
+        */
+
+        object-fit: contain;
+
+        border-radius: 10px;
+    }
+
+
+    /* -------------------------------------
+       FLOWERS
+    ------------------------------------- */
+
+    .memories-screen::before {
+        left: 2%;
+
+        bottom: 5%;
+
+        font-size: 32px;
+    }
+
+    .memories-screen::after {
+        right: 3%;
+
+        top: 7%;
+
+        font-size: 30px;
+    }
+
+
+    /* -------------------------------------
+       MUSIC BUTTON
+    ------------------------------------- */
+
+    #musicButton {
+        font-size: 17px;
+
+        padding:
+            12px 23px;
+    }
+
+}
+
+
+/* =====================================================
+   SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .birthday-message h1 {
+        font-size: 31px;
+    }
+
+    .birthday-message p {
+        font-size: 21px;
+    }
+
+    #memoriesButton {
+        margin-top: 28px;
+    }
+
+    .memory-gallery {
+        gap: 14px;
+    }
+
+    .memory-card {
+        aspect-ratio: 4 / 3;
+
+        padding: 7px;
+    }
+
+    .memories-content {
+        padding-top: 30px;
+    }
+
+}
+
+
+/* =====================================================
+   SHORT MOBILE SCREENS
+===================================================== */
+
+@media (max-height: 650px) {
+
+    .birthday-message {
+        transform:
+            scale(0.90);
+    }
+
+    #memoriesButton {
+        margin-top: 25px;
+    }
+
+    .memories-content {
+        padding-top: 25px;
+    }
+
+}
